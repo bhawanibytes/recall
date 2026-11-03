@@ -10,7 +10,7 @@ export const env = createEnv({
     EMAIL_SENDER: z.string().min(1),
     GEMINI_API_KEY: z.string().min(1),
     QDRANT_URL: z.url(),
-    QDRANT_API_KEY: z.string().optional(),
+    QDRANT_API_KEY: z.string().min(1),
     REDIS_URL: z.url(),
     S3_ENDPOINT: z.url(),
     S3_REGION: z.string().min(1),

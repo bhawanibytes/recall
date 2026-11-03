@@ -1,4 +1,4 @@
-# Everything the app needs, for local development: docker compose up -d
+# The database, queue and storage for local development: docker compose up -d
 # The ports differ from the usual ones, so other projects can run next to it.
 services:
   postgres:
@@ -12,11 +12,6 @@ services:
     image: redis:8-alpine
     ports: ["127.0.0.1:6380:6379"]
 
-  qdrant:
-    image: qdrant/qdrant
-    ports: ["127.0.0.1:6334:6333"]
-    volumes: ["qdrant:/qdrant/storage"]
-
   storage:
     image: rustfs/rustfs
     environment:
@@ -27,5 +22,4 @@ services:
 
 volumes:
   postgres:
-  qdrant:
   storage:
