@@ -8,7 +8,7 @@ Newest first. "To check" means it is a plan, not tested yet.
 | ------------------ | ------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | App and worker     | Render        | 512 MB of memory. 750 hours a month for all apps together. Sleeps after 15 quiet minutes and needs about a minute to wake up |
 | Database and files | Neon          | 1 GB for the database, 5 GB for files, 5 GB of traffic a month                                                               |
-| Search             | Qdrant Cloud  | 1 GB of memory. Paused after a week without use, deleted after four                                                          |
+| Search             | Qdrant Cloud  | 1 GB of memory. Its models are free, a limit is not stated. Paused after a week without use, deleted after four              |
 | Queue              | Upstash Redis | One database, 500,000 commands a month. A waiting BullMQ worker uses some all the time                                       |
 | Emails             | Resend        | 100 a day                                                                                                                    |
 | AI                 | Gemini        | About 15 answers a minute. Google may use the content to improve its products                                                |
@@ -37,7 +37,11 @@ Gemini returns the answer as single sentences, each with a passage and a quote. 
 
 ## Search by meaning and by keywords
 
-Qdrant does both and merges the results. Meaning finds text that uses other words than the question. Keywords find names, codes and part numbers. Qdrant's own keyword search (`qdrant/bm25`) is used, so the app needs no code for it.
+Qdrant does both and merges the results. Meaning finds text that uses other words than the question, even in another language. Keywords find names, codes and part numbers.
+
+Qdrant also runs the models, so the app only sends text: `intfloat/multilingual-e5-small` for the meaning and `qdrant/bm25` for keywords. Gemini's embeddings were tried first, but its free plan allows only 1,000 texts a day for the whole app. Qdrant took 1,200 texts in 9 seconds without a limit. The larger `mxbai-embed-large-v1` is refused on a free cluster.
+
+The meaning model runs only in Qdrant Cloud, so development needs the internet and a free cluster.
 
 ## Simple code first
 

@@ -3,13 +3,16 @@
 ```
 docs/            plan, design, decisions, status and structure
 examples/        example files for the answer check
+migrations/      changes to the database, created with "bun create-migration"
 scripts/         prepares the storage and Qdrant
 src/
   app/           pages and routes, as Next.js expects them
   configs/       settings, for example the checked environment variables
   libs/          connections to other services, one file each
   modules/       the features, one folder each
-    files/       reading PDFs, texts and YouTube videos in the background
+    accounts/    signing up, signing in and trying it without an account
+    chat/        answering in the chat and keeping earlier questions
+    files/       adding files and reading PDFs, texts and YouTube videos in the background
     search/      finding pieces of files and answering with proof
   tests/         all tests
   utils/         small helpers that know nothing about the app
@@ -27,6 +30,7 @@ src/
 - **Imports:** `./` inside a module, `@/` for everything else.
 - **Direction:** `app` uses `modules`, and `modules` use `libs`, `configs` and `utils`. Never the other way round.
 - **A folder is created when its first file is needed**, not before.
+- **Database tables** are in the module they belong to, in a file that ends with `-tables.ts`.
 
 ## Names in shared services
 

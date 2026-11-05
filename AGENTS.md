@@ -7,6 +7,7 @@ Recall answers questions about a person's own documents and videos, and shows th
 | Document                               | What it answers                                 |
 | -------------------------------------- | ----------------------------------------------- |
 | [docs/plan.md](docs/plan.md)           | What is built, in which order                   |
+| [docs/status.md](docs/status.md)       | What works and what is missing                  |
 | [docs/structure.md](docs/structure.md) | Where code belongs, how it is named and written |
 | [docs/decisions.md](docs/decisions.md) | Why things are the way they are                 |
 | [docs/design.md](docs/design.md)       | Rules for every screen                          |
@@ -15,8 +16,8 @@ Recall answers questions about a person's own documents and videos, and shows th
 
 1. Read the plan and the structure before you write code.
 2. Write the simplest code that solves the problem.
-3. Run `bun typecheck`, `bun lint` and `bun test`.
-4. Update the documents in the same change: the plan, and the decisions if you chose between real alternatives.
+3. Run `bun typecheck`, `bun lint` and `bun test`. After changes to reading, searching or answering, also run `bun check-answers`.
+4. Update the documents in the same change: the plan and the status, and the decisions if you chose between real alternatives.
 
 ## Rules
 

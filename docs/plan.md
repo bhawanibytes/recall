@@ -19,11 +19,11 @@
 ## Steps
 
 1. [x] Choose the [design](design.md)
-2. [ ] Setup: Bun, Next.js, checked environment variables, local services
-3. [ ] Search: Qdrant and Gemini, checked with fixed questions
-4. [ ] Read files: upload to S3, then a BullMQ job reads a PDF, a text or a YouTube video
-5. [ ] Accounts: Better Auth, emails with Resend, and trying it without an account
-6. [ ] API: tRPC for files, progress and earlier questions, `useChat` for answers
+2. [x] Setup: Bun, Next.js, checked environment variables, local services
+3. [x] Search: Qdrant finds the text, Gemini answers, checked with fixed questions
+4. [x] Read files: upload to S3, then a BullMQ job reads a PDF, a text or a YouTube video
+5. [x] Accounts: Better Auth, emails with Resend, and trying it without an account
+6. [x] API: tRPC for files, progress and earlier questions, `useChat` for answers
 7. [ ] Screens: the table with files, the answer with its proof, phone and laptop
 8. [ ] Limits for each visitor, and automatic deletion of old files
 9. [ ] Icon, titles and link preview
