@@ -33,10 +33,12 @@
     "bullmq": "^6.5.3",
     "drizzle-orm": "^0.45.4",
     "ioredis": "^6.0.0",
+    "motion": "^14.9.0",
     "next": "16.4.4",
     "postgres": "^4.0.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "react-pdf": "^11.0.0",
     "resend": "^6.37.0",
     "unpdf": "^2.1.0",
     "zod": "^4.6.7"

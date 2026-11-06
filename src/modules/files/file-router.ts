@@ -31,7 +31,11 @@ export const fileRouter = createRouter({
       z.object({
         name: z.string().trim().min(1).max(200),
         type: z.enum(["pdf", "text"]),
-        sizeInBytes: z.number().int().positive().max(MAX_FILE_SIZE_IN_BYTES),
+        sizeInBytes: z
+          .number()
+          .int()
+          .positive("This file is empty.")
+          .max(MAX_FILE_SIZE_IN_BYTES, "This file is bigger than 10 MB."),
       }),
     )
     .mutation(async ({ ctx, input }) => {

@@ -20,7 +20,7 @@ async function readPassages(source: FileJob["source"]) {
   if (source.type === "pdf") return splitPages(await readPdf(content));
 
   const text = new TextDecoder().decode(content);
-  return splitPages([text]);
+  return splitIntoPassages(text).map((passage) => ({ text: passage }));
 }
 
 /** Splits every page into passages that remember their page number. */
