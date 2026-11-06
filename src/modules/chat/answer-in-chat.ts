@@ -13,6 +13,9 @@ export function answerInChat(
 ) {
   return createUIMessageStream<ChatMessage>({
     async execute({ writer }) {
+      // Without this, the browser keeps waiting when there is no answer
+      writer.write({ type: "start" });
+
       const pieces = await findPieces(userId, question, fileId);
       const sentences: ProvenSentence[] = [];
 

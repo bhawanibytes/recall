@@ -1,7 +1,5 @@
-export default function Home() {
-  return (
-    <main>
-      <h1>Ask your files, see the proof</h1>
-    </main>
-  );
+import { Desk } from "@/components/desk/desk";
+
+export default function HomePage() {
+  return <Desk />;
 }
