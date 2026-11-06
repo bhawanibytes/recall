@@ -1,9 +1,12 @@
 # Status
 
-**Now:** step 7, the screens.
+**Now:** step 8, limits for each visitor and automatic deletion of old files.
 
-**Works, without a screen yet**
+**Works**
 
+- The table with files, the answer with its marked quote, and the open file at the right page or second. On laptops and phones, light and dark
+- Example files and questions for people who don't want to add their own files first
+- Pages for signing in, signing up and choosing a new password
 - Search and answers with proof, checked with 17 fixed questions
 - Upload to the storage with a link that accepts only the announced file
 - Reading PDFs, texts and YouTube videos in the background. The database knows whether a file is waiting, ready or failed
@@ -13,8 +16,10 @@
 
 **Known limits**
 
+- The table shows the six newest files. All others are in the "Files" menu
+- A broken PDF is reported only after three tries, about 15 seconds
 - Every question stands alone. "And when?" after another question is not understood
 - The 17 check questions use three short files. A PDF with 226 pages was read and saved in 9 seconds, but only two questions were asked about it
 - PDFs were tested with two generated files: a normal one and one with two columns. Scans have no text and are refused
 - Emails are only printed in development. Sending them with Resend is not tested yet
-- Gemini is sometimes too busy. The app tries again three times, then reports an error
+- Gemini is sometimes too busy. The app tries again three times, then reports an error. An answer usually takes 2 to 5 seconds, but 16 seconds were seen once

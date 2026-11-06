@@ -24,7 +24,7 @@
 4. [x] Read files: upload to S3, then a BullMQ job reads a PDF, a text or a YouTube video
 5. [x] Accounts: Better Auth, emails with Resend, and trying it without an account
 6. [x] API: tRPC for files, progress and earlier questions, `useChat` for answers
-7. [ ] Screens: the table with files, the answer with its proof, phone and laptop
+7. [x] Screens: the table with files, the answer with its proof, phone and laptop
 8. [ ] Limits for each visitor, and automatic deletion of old files
 9. [ ] Icon, titles and link preview
 10. [ ] Update all packages for security fixes, then put it online and test it there

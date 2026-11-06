@@ -4,9 +4,14 @@
 docs/            plan, design, decisions, status and structure
 examples/        example files for the answer check
 migrations/      changes to the database, created with "bun create-migration"
+public/          example files that visitors can try
 scripts/         prepares the storage and Qdrant
 src/
   app/           pages and routes, as Next.js expects them
+  components/    what people see, one folder for each part
+    account/     signing in, signing up and new passwords
+    desk/        the table, the question box and the answer
+    files/       the files on the table and the open file
   configs/       settings, for example the checked environment variables
   libs/          connections to other services, one file each
   modules/       the features, one folder each
@@ -28,7 +33,8 @@ src/
 - **Functions start with a verb:** `findPieces`, `readPdf`.
 - **Tests are in `tests/`** and have the name of the file they test: `proof.ts` and `proof.test.ts`.
 - **Imports:** `./` inside a module, `@/` for everything else.
-- **Direction:** `app` uses `modules`, and `modules` use `libs`, `configs` and `utils`. Never the other way round.
+- **Hooks start with `use`** and are in a file with the same name: `use-files.ts`.
+- **Direction:** `app` uses `components` and `modules`, `components` use `modules`, and `modules` use `libs`, `configs` and `utils`. Never the other way round.
 - **A folder is created when its first file is needed**, not before.
 - **Database tables** are in the module they belong to, in a file that ends with `-tables.ts`.
 
