@@ -9,6 +9,8 @@ import { moveQuestions } from "@/modules/chat/move-questions";
 import { moveFiles } from "@/modules/files/move-files";
 import * as accountTables from "./account-tables";
 
+const ONE_HOUR_IN_SECONDS = 60 * 60;
+
 export const auth = betterAuth({
   appName: "Recall",
   baseURL: env.BETTER_AUTH_URL,
@@ -39,6 +41,15 @@ export const auth = betterAuth({
         subject: "Confirm your email address for Recall",
         text: `Open this link to confirm your email address:\n${url}`,
       }),
+  },
+
+  // For each internet address. Better Auth uses this only in production
+  rateLimit: {
+    customRules: {
+      "/sign-in/anonymous": { window: ONE_HOUR_IN_SECONDS, max: 20 },
+      "/sign-up/email": { window: ONE_HOUR_IN_SECONDS, max: 5 },
+      "/request-password-reset": { window: ONE_HOUR_IN_SECONDS, max: 5 },
+    },
   },
 
   plugins: [
