@@ -1,6 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { authClient } from "@/libs/auth-client";
+import { TRIAL_DAYS } from "@/modules/accounts/trial";
 
 /** Visitors without an account can sign in to keep their files. */
 export function AccountLine() {
@@ -16,9 +17,12 @@ export function AccountLine() {
 
   if (!hasAccount) {
     return (
-      <Link href="/sign-in" className="underline underline-offset-4">
-        Sign in to keep your files
-      </Link>
+      <p>
+        Your files stay for {TRIAL_DAYS} days.{" "}
+        <Link href="/sign-in" className="underline underline-offset-4">
+          Sign in to keep them
+        </Link>
+      </p>
     );
   }
   return (

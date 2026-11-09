@@ -20,7 +20,7 @@ export function StartHelp({ files, onAddExamples, onAsk }: StartHelpProps) {
   );
 
   return (
-    <div className="mt-3 flex flex-col items-center gap-3 text-[15px]">
+    <div className="mt-3 flex flex-col items-center gap-3 text-[15px] max-md:mt-2 max-md:gap-2">
       <div className="flex flex-wrap justify-center gap-1.5">
         {files.length === 0 && (
           <SmallButton onClick={onAddExamples}>Try example files</SmallButton>
@@ -32,6 +32,12 @@ export function StartHelp({ files, onAddExamples, onAsk }: StartHelpProps) {
             </SmallButton>
           ))}
       </div>
+      {files.length === 0 && (
+        <p className="text-center text-balance text-ink-soft">
+          Please don’t add private files. Google’s free AI reads them and may
+          learn from them.
+        </p>
+      )}
       <AccountLine />
     </div>
   );
