@@ -15,6 +15,18 @@ Newest first. "To check" means it is a plan, not tested yet.
 
 Files are stored with the S3 protocol, so another S3 service only needs other environment variables.
 
+## Limits instead of bills
+
+| A day     | One person | Everyone together |
+| --------- | ---------- | ----------------- |
+| Questions | 30         | 500               |
+| Files     | 10         | 100               |
+| Videos    | 3          | 30                |
+
+One person can have 20 files. Redis counts, with one key for each person and day. Better Auth limits how often one internet address can start a trial, sign up or ask for a new password.
+
+Trials are deleted after 7 days, with their files and questions. An account without a confirmed address counts as a trial. The worker does this when it starts and then once a day, because a sleeping free service would miss a fixed time.
+
 ## One Redis for several apps
 
 Upstash has one free database per account, so Recall can share it with other apps. Its keys start with `recall:`, see [structure](structure.md). The prefix keeps names apart, but it is not a lock: every app can still read and delete everything, and all of them share the 500,000 commands.

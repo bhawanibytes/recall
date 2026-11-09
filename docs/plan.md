@@ -25,9 +25,12 @@
 5. [x] Accounts: Better Auth, emails with Resend, and trying it without an account
 6. [x] API: tRPC for files, progress and earlier questions, `useChat` for answers
 7. [x] Screens: the table with files, the answer with its proof, phone and laptop
-8. [ ] Limits for each visitor, and automatic deletion of old files
-9. [ ] Icon, titles and link preview
+8. [x] Limits for each visitor, and automatic deletion of old files
+9. [x] Icon, titles and link preview
 10. [ ] Update all packages for security fixes, then put it online and test it there
+    - Tell Better Auth which header contains the visitor's address on Render (`ipAddressHeaders`). Without it, all visitors share one limit for signing in
+    - Test real emails, Neon storage and a longer video
+    - Keep the free Qdrant cluster awake
 
 ## Later
 

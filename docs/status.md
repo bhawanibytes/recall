@@ -1,6 +1,6 @@
 # Status
 
-**Now:** step 8, limits for each visitor and automatic deletion of old files.
+**Now:** step 10, updating the packages and putting it online.
 
 **Works**
 
@@ -13,6 +13,8 @@
 - Accounts with a confirmed email address, new passwords by email, and trying it without an account. The files move along when a visitor signs up
 - API for adding, listing, opening and deleting files, and for earlier questions. Visitors can't reach each other's files
 - Chat route that streams the answer sentence by sentence
+- Daily limits for each person and for everyone together
+- Trials and their files are deleted after 7 days, uploads that never finished after one day
 
 **Known limits**
 

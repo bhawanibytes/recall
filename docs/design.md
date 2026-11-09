@@ -5,9 +5,9 @@
 ## Rules
 
 - **Files look like real things.** Pages, notes and videos show their real content, never an icon.
-- **Yellow means proof.** `#ffe14d` marks the sentence, its number in the answer and the same number in the margin of the file. Use it for nothing else.
-- **It works in both directions.** Click a sentence to see its place, or a number in the file to see its sentence.
-- **The table takes the colour of the open file.** Documents are blue or orange, videos purple, notes green. Always soft, in light and dark.
+- **Yellow means proof.** `#ffe14d` marks the sentence in the file and its number in the answer. It also shows that a file is being read. Use it for nothing else.
+- **Every sentence opens its source.** Click it to see the page or the second it comes from.
+- **The table takes the colour of the open file.** PDFs are blue, videos purple, texts green. Always soft, in light and dark.
 - **Motion shows what happens.** All files come forward during the search, then one opens. Nothing moves for people who ask for less motion.
 - **No answer is a good answer.** The files fade and the app says that they don't contain it.
 - **Little text.** Short, plain words. One main button per screen.

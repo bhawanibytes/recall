@@ -17,11 +17,13 @@ src/
   modules/       the features, one folder each
     accounts/    signing up, signing in and trying it without an account
     chat/        answering in the chat and keeping earlier questions
+    clean-up/    deleting ended trials and unfinished uploads
     files/       adding files and reading PDFs, texts and YouTube videos in the background
+    limits/      counting what people use each day
     search/      finding pieces of files and answering with proof
   tests/         all tests
   utils/         small helpers that know nothing about the app
-  worker.ts      reads the files in the queue, as its own process
+  worker.ts      reads the files in the queue and deletes old data, as its own process
 ```
 
 ## Rules
@@ -43,7 +45,7 @@ src/
 Several apps can share one Redis, so every key starts with the name of the app and goes from general to specific:
 
 ```
-recall:<owner>:<thing>:<id>     recall:42:upload:lease
+recall:<owner>:<thing>:<id>     recall:42:questions:2026-11-09
 ```
 
 BullMQ builds its own keys, so its `prefix` is set to `recall`.
