@@ -31,6 +31,8 @@ export async function* streamAnswer(
   question: string,
   pieces: Piece[],
 ): AsyncGenerator<ProvenSentence> {
+  if (pieces.length === 0) return;
+
   const answer = streamText({
     model: answerModel,
     instructions: INSTRUCTIONS,

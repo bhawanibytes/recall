@@ -58,7 +58,7 @@ export function useAnswer() {
     question,
     sentences: savedQuestion?.sentences ?? newSentences,
     isAnswering,
-    hasFailed: !savedQuestion && chat.status === "error",
+    errorMessage: savedQuestion ? undefined : chat.error?.message,
     earlierQuestions,
     ask,
     showSavedQuestion,

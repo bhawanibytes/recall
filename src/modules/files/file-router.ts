@@ -2,15 +2,18 @@ import { TRPCError } from "@trpc/server";
 import { and, desc, eq } from "drizzle-orm";
 import { z } from "zod";
 import { database } from "@/libs/database";
-import { createDownloadUrl, createUploadUrl, deleteFile } from "@/libs/storage";
+import { createDownloadUrl, createUploadUrl } from "@/libs/storage";
 import { createRouter, userProcedure } from "@/libs/trpc";
-import { deletePieces } from "@/modules/search/piece-store";
+import { countDailyUse } from "@/modules/limits/daily-limits";
 import { queueFile } from "./file-queue";
 import { files } from "./file-tables";
+import { removeFile } from "./remove-file";
 import { findYouTubeId } from "./youtube-link";
 import { getYouTubeTitle } from "./youtube-title";
 
 const MAX_FILE_SIZE_IN_BYTES = 10 * 1024 * 1024;
+
+const MAX_FILES_PER_PERSON = 20;
 
 const CONTENT_TYPES = { pdf: "application/pdf", text: "text/plain" };
 
@@ -39,6 +42,8 @@ export const fileRouter = createRouter({
       }),
     )
     .mutation(async ({ ctx, input }) => {
+      await checkLimits(ctx.userId, "files");
+
       const fileId = crypto.randomUUID();
       const storageKey = `${ctx.userId}/${fileId}`;
 
@@ -93,6 +98,8 @@ export const fileRouter = createRouter({
         });
       }
 
+      await checkLimits(ctx.userId, "videos");
+
       const fileId = crypto.randomUUID();
       await database.insert(files).values({
         id: fileId,
@@ -120,12 +127,18 @@ export const fileRouter = createRouter({
     }),
 
   delete: userProcedure.input(fileIdSchema).mutation(async ({ ctx, input }) => {
-    const file = await getFile(ctx.userId, input.fileId);
-    await deletePieces(file.id);
-    if (file.storageKey) await deleteFile(file.storageKey);
-    await database.delete(files).where(eq(files.id, file.id));
+    await removeFile(await getFile(ctx.userId, input.fileId));
   }),
 });
+
+async function checkLimits(ownerId: string, type: "files" | "videos") {
+  const fileCount = await database.$count(files, eq(files.ownerId, ownerId));
+  const message =
+    fileCount >= MAX_FILES_PER_PERSON
+      ? `You have ${fileCount} files. Delete one to add another.`
+      : await countDailyUse(ownerId, type);
+  if (message) throw new TRPCError({ code: "TOO_MANY_REQUESTS", message });
+}
 
 /** Files of other people are treated as if they didn't exist. */
 async function getFile(ownerId: string, fileId: string) {

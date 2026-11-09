@@ -7,7 +7,7 @@ type AnswerPanelProps = {
   question: string;
   sentences: ProvenSentence[];
   isAnswering: boolean;
-  hasFailed: boolean;
+  errorMessage?: string;
   /** The name of the file if only one file is searched. */
   onlyFileName?: string;
   activeIndex: number;
@@ -20,14 +20,14 @@ export function AnswerPanel({
   question,
   sentences,
   isAnswering,
-  hasFailed,
+  errorMessage,
   onlyFileName,
   activeIndex,
   onSelect,
   onRetry,
   onAskAllFiles,
 }: AnswerPanelProps) {
-  const hasNoAnswer = !isAnswering && !hasFailed && sentences.length === 0;
+  const hasNoAnswer = !isAnswering && !errorMessage && sentences.length === 0;
 
   return (
     <section
@@ -61,9 +61,9 @@ export function AnswerPanel({
             : "Looking in your files"}
         </p>
       )}
-      {hasFailed && (
+      {errorMessage && (
         <>
-          <p className="mb-3 text-lg">The answer could not be completed.</p>
+          <p className="mb-3 text-lg">{errorMessage}</p>
           <SmallButton onClick={onRetry}>Try again</SmallButton>
         </>
       )}
