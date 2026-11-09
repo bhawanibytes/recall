@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Funnel_Display, Funnel_Sans, Source_Serif_4 } from "next/font/google";
+import { env } from "@/configs/env";
 import { ApiProvider } from "@/components/api-provider";
 import "./globals.css";
 
@@ -17,6 +18,7 @@ const sourceSerif = Source_Serif_4({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(env.BETTER_AUTH_URL),
   title: "Recall: ask your files, see the proof",
   description:
     "Ask your documents and videos a question. Every sentence of the answer shows the page or the second it comes from.",
