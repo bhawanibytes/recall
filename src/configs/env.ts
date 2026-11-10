@@ -9,6 +9,8 @@ export const env = createEnv({
     RESEND_API_KEY: z.string().optional(),
     EMAIL_SENDER: z.string().min(1),
     GEMINI_API_KEY: z.string().min(1),
+    GEMINI_CHAT_MODEL: z.string().default("gemini-3.5-flash-lite"),
+    GEMINI_VIDEO_MODEL: z.string().default("gemini-3.1-flash-lite"),
     QDRANT_URL: z.url(),
     QDRANT_API_KEY: z.string().min(1),
     REDIS_URL: z.url(),

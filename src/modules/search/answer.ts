@@ -1,6 +1,6 @@
 import { Output, streamText } from "ai";
 import { z } from "zod";
-import { answerModel } from "@/libs/gemini";
+import { chatModel } from "@/libs/gemini";
 import type { Piece } from "./piece";
 import { isQuoteInText } from "./proof";
 
@@ -34,7 +34,7 @@ export async function* streamAnswer(
   if (pieces.length === 0) return;
 
   const answer = streamText({
-    model: answerModel,
+    model: chatModel,
     instructions: INSTRUCTIONS,
     prompt: buildPrompt(question, pieces),
     output: Output.array({ element: sentenceSchema }),

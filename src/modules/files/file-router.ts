@@ -7,6 +7,7 @@ import { createRouter, userProcedure } from "@/libs/trpc";
 import { countDailyUse } from "@/modules/limits/daily-limits";
 import { queueFile } from "./file-queue";
 import { files } from "./file-tables";
+import { isVideoTooLong, MAX_VIDEO_MINUTES } from "./read-youtube";
 import { removeFile } from "./remove-file";
 import { findYouTubeId } from "./youtube-link";
 import { getYouTubeTitle } from "./youtube-title";
@@ -99,6 +100,12 @@ export const fileRouter = createRouter({
       }
 
       await checkLimits(ctx.userId, "videos");
+      if (await isVideoTooLong(videoId)) {
+        throw new TRPCError({
+          code: "BAD_REQUEST",
+          message: `Recall reads videos of up to ${MAX_VIDEO_MINUTES} minutes.`,
+        });
+      }
 
       const fileId = crypto.randomUUID();
       await database.insert(files).values({

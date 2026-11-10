@@ -1,10 +1,14 @@
 import { redis, REDIS_PREFIX } from "@/libs/redis";
 
-/** Keeps the app inside the free plans of the services it uses. */
+/**
+ * Keeps the app inside the free plans of the services it uses.
+ * Gemini allows 500 requests a day for each model. A question needs two from
+ * the chat model, and a video up to eleven from the video model.
+ */
 export const DAILY_LIMITS = {
-  questions: { perPerson: 30, forEveryone: 500 },
+  questions: { perPerson: 30, forEveryone: 240 },
   files: { perPerson: 10, forEveryone: 100 },
-  videos: { perPerson: 3, forEveryone: 30 },
+  videos: { perPerson: 3, forEveryone: 20 },
 };
 
 type LimitedThing = keyof typeof DAILY_LIMITS;
