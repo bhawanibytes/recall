@@ -13,7 +13,7 @@ import {
   useFiles,
 } from "@/components/files/use-files";
 import { findYouTubeId } from "@/modules/files/youtube-link";
-import { AnswerPanel } from "./answer-panel";
+import { Conversation, type SelectedSentence } from "./conversation";
 import { DeskHeader } from "./desk-header";
 import {
   getReaderBox,
@@ -26,10 +26,10 @@ import {
 import { Introduction } from "./introduction";
 import { QuestionBar } from "./question-bar";
 import { StartHelp } from "./start-help";
-import { useAnswer } from "./use-answer";
+import { useConversation } from "./use-conversation";
 import { useElementSize } from "./use-element-size";
 
-type View = "table" | "file" | "answer";
+type View = "table" | "file" | "conversation";
 
 const TABLE_COLORS = {
   pdf: "bg-table-pdf",
@@ -40,7 +40,7 @@ const TABLE_COLORS = {
 /** The whole app: files lie on a table, and the bar asks them questions. */
 export function Desk() {
   const files = useFiles();
-  const answer = useAnswer();
+  const conversation = useConversation();
   const addFile = useAddFile();
   const addYouTubeVideo = useAddYouTubeVideo();
   const deleteFile = useDeleteFile();
@@ -48,18 +48,26 @@ export function Desk() {
 
   const [view, setView] = useState<View>("table");
   const [chosenFileId, setChosenFileId] = useState<string>();
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [selected, setSelected] = useState<SelectedSentence>();
 
-  const activeSentence =
-    view === "answer" ? answer.sentences[activeIndex] : undefined;
-  const openFileId =
-    view === "file" ? chosenFileId : activeSentence?.source.fileId;
+  // Short replies need no file, so the last proof stays open next to them
+  const lastSearch = conversation.turns.findLast((turn) => turn.hasSearched);
+  const shownSentence =
+    selected ?? (lastSearch && { turnId: lastSearch.id, index: 0 });
+  const proof =
+    view === "conversation"
+      ? conversation.turns.find((turn) => turn.id === shownSentence?.turnId)
+          ?.sentences[shownSentence?.index ?? 0]
+      : undefined;
+  const openFileId = view === "file" ? chosenFileId : proof?.source.fileId;
   const openFile = files.find((file) => file.id === openFileId);
   const chosenFile = files.find((file) => file.id === chosenFileId);
   // Oldest first, so that the others stay where they are when a file is added
   const filesOnDesk = files.slice(0, MAX_FILES_ON_DESK).reverse();
   const hasNoAnswer =
-    view === "answer" && !answer.isAnswering && !activeSentence;
+    view === "conversation" &&
+    !conversation.isAnswering &&
+    lastSearch?.sentences.length === 0;
   const error = addFile.error ?? addYouTubeVideo.error ?? deleteFile.error;
 
   function showTable() {
@@ -73,17 +81,18 @@ export function Desk() {
   }
 
   function showSavedQuestion(question: SavedQuestion) {
-    answer.showSavedQuestion(question);
-    setView("answer");
+    conversation.showSavedQuestion(question);
+    setView("conversation");
     setChosenFileId(undefined);
-    setActiveIndex(0);
+    setSelected(undefined);
   }
 
   function ask(question: string, fileId?: string) {
-    answer.ask(question, fileId);
-    setView("answer");
+    if (view !== "conversation") conversation.startAgain();
+    void conversation.ask(question, fileId);
+    setView("conversation");
     setChosenFileId(fileId);
-    setActiveIndex(0);
+    setSelected(undefined);
   }
 
   function submit(text: string) {
@@ -149,14 +158,14 @@ export function Desk() {
 
         {desk && openFile && (
           <FileReader
-            key={`${openFile.id}-${activeSentence ? activeIndex : "start"}`}
+            key={`${openFile.id}-${proof?.quote}`}
             file={openFile}
             box={getReaderBox(desk, openFile.type === "youtube")}
             proof={
-              activeSentence && {
-                quote: activeSentence.quote,
-                page: activeSentence.source.page,
-                second: activeSentence.source.second,
+              proof && {
+                quote: proof.quote,
+                page: proof.source.page,
+                second: proof.source.second,
               }
             }
           />
@@ -176,20 +185,22 @@ export function Desk() {
             />
           </div>
         )}
-        {view === "answer" && (
-          <AnswerPanel
-            {...answer}
+        {view === "conversation" && (
+          <Conversation
+            turns={conversation.turns}
+            isAnswering={conversation.isAnswering}
+            errorMessage={conversation.errorMessage}
             onlyFileName={chosenFile?.name}
-            activeIndex={activeIndex}
-            onSelect={setActiveIndex}
-            onRetry={() => ask(answer.question, chosenFileId)}
-            onAskAllFiles={() => ask(answer.question)}
+            selected={shownSentence}
+            onSelect={setSelected}
+            onRetry={() => conversation.askAgain(chosenFileId)}
+            onAskAllFiles={(question) => ask(question)}
           />
         )}
 
         <DeskHeader
           files={files}
-          earlierQuestions={answer.earlierQuestions}
+          savedQuestions={conversation.savedQuestions}
           isOnTable={view === "table"}
           onShowTable={showTable}
           onShowFile={showFile}

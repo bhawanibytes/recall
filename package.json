@@ -15,7 +15,8 @@
     "lint": "eslint",
     "format": "prettier --write .",
     "test": "bun test",
-    "check-answers": "bun src/tests/check-answers.ts"
+    "check-answers": "bun src/tests/check-answers.ts",
+    "check-chat": "bun src/tests/check-chat.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.109",

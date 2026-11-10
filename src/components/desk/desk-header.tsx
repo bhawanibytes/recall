@@ -6,7 +6,7 @@ import { ThemeButton } from "./theme-button";
 
 type DeskHeaderProps = {
   files: RecallFile[];
-  earlierQuestions: SavedQuestion[];
+  savedQuestions: SavedQuestion[];
   isOnTable: boolean;
   onShowTable: () => void;
   onShowFile: (file: RecallFile) => void;
@@ -16,7 +16,7 @@ type DeskHeaderProps = {
 
 export function DeskHeader({
   files,
-  earlierQuestions,
+  savedQuestions,
   isOnTable,
   onShowTable,
   onShowFile,
@@ -50,10 +50,10 @@ export function DeskHeader({
           onSelect={onShowFile}
         />
       )}
-      {earlierQuestions.length > 0 && (
+      {savedQuestions.length > 0 && (
         <Menu
           label="Questions"
-          items={earlierQuestions}
+          items={savedQuestions}
           getName={(saved) => saved.question}
           onSelect={onShowQuestion}
         />
