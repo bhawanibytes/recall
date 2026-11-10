@@ -4,6 +4,8 @@
 
 **Works**
 
+- A conversation: greetings and questions about Recall get a short reply, everything else is searched in the files. Follow-up questions are understood
+- YouTube videos of up to 20 minutes, with times that were at most 5 seconds off in the test
 - The table with files, the answer with its marked quote, and the open file at the right page or second. On laptops and phones, light and dark
 - Example files and questions for people who don't want to add their own files first
 - Pages for signing in, signing up and choosing a new password
@@ -20,7 +22,6 @@
 
 - The table shows the six newest files. All others are in the "Files" menu
 - A broken PDF is reported only after three tries, about 15 seconds
-- Every question stands alone. "And when?" after another question is not understood
 - The 17 check questions use three short files. A PDF with 226 pages was read and saved in 9 seconds, but only two questions were asked about it
 - PDFs were tested with two generated files: a normal one and one with two columns. Scans have no text and are refused
 - Emails are only printed in development. Sending them with Resend is not tested yet

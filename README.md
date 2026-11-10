@@ -22,4 +22,5 @@ bun worker              # in a second terminal, reads added files
 
 - `bun test`: fast tests, nothing else has to run
 - `bun check-answers`: asks 17 fixed questions about the files in `examples` and checks the answers. Takes about a minute
+- `bun check-chat`: checks for 17 fixed messages whether the app searches the files or only replies. Takes about a minute and a half
 - `bun typecheck` and `bun lint`

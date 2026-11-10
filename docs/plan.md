@@ -29,7 +29,7 @@
 9. [x] Icon, titles and link preview
 10. [ ] Update all packages for security fixes, then put it online and test it there
     - Tell Better Auth which header contains the visitor's address on Render (`ipAddressHeaders`). Without it, all visitors share one limit for signing in
-    - Test real emails, Neon storage and a longer video
+    - Test real emails and Neon storage
     - Keep the free Qdrant cluster awake
 
 ## Later

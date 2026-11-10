@@ -11,17 +11,27 @@ Newest first. "To check" means it is a plan, not tested yet.
 | Search             | Qdrant Cloud  | 1 GB of memory. Its models are free, a limit is not stated. Paused after a week without use, deleted after four              |
 | Queue              | Upstash Redis | One database, 500,000 commands a month. A waiting BullMQ worker uses some all the time                                       |
 | Emails             | Resend        | 100 a day                                                                                                                    |
-| AI                 | Gemini        | About 15 answers a minute. Google may use the content to improve its products                                                |
+| AI                 | Gemini        | About 15 requests a minute and 500 a day for each model. Google may use the content to improve its products                  |
 
 Files are stored with the S3 protocol, so another S3 service only needs other environment variables.
+
+## Search only when it makes sense
+
+For every message, Gemini first decides what happens. If the files could contain the answer, it calls the tool `searchFiles`. If not, it replies itself in one or two sentences, for example to a greeting or a question about Recall. Jokes, homework and other topics are declined kindly. When it isn't sure, it searches.
+
+It also gets the last six messages, so "And when do I get it back?" becomes "When do I get the deposit back?" before the search. Only answers from the files have sources, so a short reply never looks like proof. `bun check-chat` checks 17 fixed messages.
+
+The price: a question needs two Gemini requests instead of one, about half a second more.
 
 ## Limits instead of bills
 
 | A day     | One person | Everyone together |
 | --------- | ---------- | ----------------- |
-| Questions | 30         | 500               |
+| Questions | 30         | 240               |
 | Files     | 10         | 100               |
-| Videos    | 3          | 30                |
+| Videos    | 3          | 20                |
+
+Gemini sets the total: it allows 500 requests a day for each free model. A question needs two requests from the chat model, and a video up to eleven from the video model.
 
 One person can have 20 files. Redis counts, with one key for each person and day. Better Auth limits how often one internet address can start a trial, sign up or ask for a new password.
 
@@ -61,6 +71,18 @@ If a library or service in use can already do something, the app doesn't do it a
 
 ## Read YouTube videos with Gemini
 
-Gemini accepts a public YouTube link directly, so no video is downloaded. Tested with a talk of 3:27 minutes: gemini-3.5-flash-lite needed 9 seconds, and its times were within about one second of YouTube's own transcript in the seven places compared. One clear English talk is not proof for every video, so other languages, music and several speakers still have to be tested.
+Gemini listens to a public YouTube video directly and writes down what is said and when. No video is downloaded, and YouTube's own subtitles are not used, because there is no official way to get them for other people's videos.
 
-Google calls this feature a preview, so it can change. Only public videos work.
+The app reads a video in sections of two minutes. Compared with YouTube's transcript of a video of 19 minutes:
+
+| Read                     | Largest error in the times |
+| ------------------------ | -------------------------- |
+| At once                  | 10 to 215 seconds          |
+| In sections of 5 minutes | 2 to 89 seconds            |
+| In sections of 2 minutes | 5 seconds                  |
+
+The words were almost complete each time. A video can have 20 minutes, which is ten sections and takes one to two minutes. Gemini reports an error for a section after the end, so the app knows when a video is over or too long.
+
+Videos use `gemini-3.1-flash-lite`, and the chat uses `gemini-3.5-flash-lite`. Each model has its own free limit, so a video never slows down the chat. The older model is overloaded more often: in a test, a greeting took 7 seconds with it. In the background, that only means another try. Both names can be changed in the environment variables, because Google retires old models.
+
+Google calls this feature a preview, so it can change. Only public videos work. Tested with clear English talks, not yet with other languages, music or several speakers.
