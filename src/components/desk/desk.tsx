@@ -110,10 +110,16 @@ export function Desk() {
     otherFiles.forEach((file) => addFile.mutate(file));
   }
 
+  /** The table shows whether the file is being read or can't be read. */
+  function addOneFile(file: File) {
+    showTable();
+    addFile.mutate(file);
+  }
+
   function addDroppedFile(event: React.DragEvent) {
     event.preventDefault();
     const [file] = event.dataTransfer.files;
-    if (file) addFile.mutate(file);
+    if (file) addOneFile(file);
   }
 
   function getPlace(file: RecallFile, index: number, deskSize: Size) {
@@ -205,7 +211,7 @@ export function Desk() {
           onShowTable={showTable}
           onShowFile={showFile}
           onShowQuestion={showSavedQuestion}
-          onAddFile={addFile.mutate}
+          onAddFile={addOneFile}
         />
 
         <div
