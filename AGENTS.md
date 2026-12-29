@@ -26,7 +26,7 @@ Recall answers questions about a person's own documents and videos, and shows th
 - Never print or commit values from `.env`.
 - Never show a sentence without a proven quote.
 - Search and change files only for their owner: always pass the owner's ID.
-- Don't upgrade packages yet. All of them are updated in step 10 of the plan, before the app goes online.
+- Recall is a small first version. Don't add features that are not in the plan.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
