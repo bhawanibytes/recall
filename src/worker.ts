@@ -20,7 +20,15 @@ const worker = new Worker(
     const fileExists = await setFileStatus(fileJob.fileId, "ready");
     if (!fileExists) await deletePieces(fileJob.fileId);
   },
-  { connection: redisConnection, prefix: REDIS_PREFIX, concurrency: 2 },
+  {
+    connection: redisConnection,
+    prefix: REDIS_PREFIX,
+    concurrency: 2,
+    // Fewer checks while nothing happens, because the free Redis counts every
+    // command. New files still start at once
+    drainDelay: 5 * 60, // in seconds
+    stalledInterval: 5 * 60 * 1000, // in milliseconds
+  },
 );
 
 worker.on("ready", () => console.log("Waiting for files"));
