@@ -47,7 +47,7 @@ Better Auth handles accounts and sessions, but it doesn't send emails. It calls 
 
 ## The app and the worker in one project
 
-Next.js answers visitors, and a second Bun process reads files. Both share the same code and types. On Render they can run in one free service. To check: whether 512 MB is enough for both. The almost empty app uses 113 MB, and the worker 77 MB.
+Next.js answers visitors, and a second Bun process reads files. Both share the same code and types. On Render, `scripts/start-online.sh` starts both in one free service. Together they used about 330 MB after reading a PDF with 93 pages, and 512 MB are allowed.
 
 ## tRPC, and one route for answers
 

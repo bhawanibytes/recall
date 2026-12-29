@@ -8,6 +8,7 @@
     "build": "bun --bun next build",
     "start": "bun --bun next start",
     "worker": "bun src/worker.ts",
+    "start-online": "bash scripts/start-online.sh",
     "create-migration": "drizzle-kit generate",
     "migrate": "drizzle-kit migrate",
     "prepare-services": "bun scripts/prepare-services.ts",

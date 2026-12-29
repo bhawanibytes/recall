@@ -1,6 +1,6 @@
 # Status
 
-**Now:** step 10, updating the packages and putting it online.
+**Now:** step 11, putting it online.
 
 **Works**
 
@@ -23,6 +23,6 @@
 - The table shows the six newest files. All others are in the "Files" menu
 - A broken PDF is reported only after three tries, about 15 seconds
 - The 17 check questions use three short files. A PDF with 226 pages was read and saved in 9 seconds, but only two questions were asked about it
-- PDFs were tested with two generated files: a normal one and one with two columns. Scans have no text and are refused
+- PDFs were tested with two generated files and two real manuals of 19 and 93 pages. Scans have no text and are refused
 - Emails are only printed in development. Sending them with Resend is not tested yet
-- Gemini is sometimes too busy. The app tries again three times, then reports an error. An answer usually takes 2 to 5 seconds, but 16 seconds were seen once
+- Gemini is sometimes too busy. The app tries again three times, then reports an error. An answer usually takes 2 to 5 seconds, but up to 16 seconds when Gemini is busy

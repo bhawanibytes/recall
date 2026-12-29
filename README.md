@@ -18,6 +18,10 @@ bun dev
 bun worker              # in a second terminal, reads added files
 ```
 
+## Put it online
+
+On Render, build with `bun install && bun run build` and start with `bun start-online`. It prepares the database, the storage and Qdrant, then runs the app and the worker in one service.
+
 ## Check it
 
 - `bun test`: fast tests, nothing else has to run

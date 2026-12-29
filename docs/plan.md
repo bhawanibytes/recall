@@ -27,8 +27,9 @@
 7. [x] Screens: the table with files, the answer with its proof, phone and laptop
 8. [x] Limits for each visitor, and automatic deletion of old files
 9. [x] Icon, titles and link preview
-10. [ ] Update all packages for security fixes, then put it online and test it there
-    - Tell Better Auth which header contains the visitor's address on Render (`ipAddressHeaders`). Without it, all visitors share one limit for signing in
+10. [x] Update all packages for security fixes
+11. [ ] Put it online and test it there
+    - Check on Render that each visitor has an own limit for signing in. It uses the header `cf-connecting-ip`
     - Test real emails and Neon storage
     - Keep the free Qdrant cluster awake
 
