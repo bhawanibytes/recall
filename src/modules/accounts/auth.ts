@@ -43,6 +43,9 @@ export const auth = betterAuth({
       }),
   },
 
+  // Render is behind Cloudflare, which puts the visitor's real address here
+  advanced: { ipAddress: { ipAddressHeaders: ["cf-connecting-ip"] } },
+
   // For each internet address. Better Auth uses this only in production
   rateLimit: {
     customRules: {
