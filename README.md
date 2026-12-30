@@ -2,7 +2,9 @@
 
 Ask your documents and videos a question. Every sentence of the answer shows the page or the second it comes from. If your files don't contain the answer, Recall says so.
 
-**In development.** See the [plan](docs/plan.md), the [status](docs/status.md) and the [structure](docs/structure.md).
+**Try it:** https://recall.bhawanibytes.space (after a quiet time, the first visit takes about a minute)
+
+See the [plan](docs/plan.md), the [status](docs/status.md) and the [structure](docs/structure.md).
 
 ## Run it
 

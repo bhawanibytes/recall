@@ -28,12 +28,10 @@
 8. [x] Limits for each visitor, and automatic deletion of old files
 9. [x] Icon, titles and link preview
 10. [x] Update all packages for security fixes
-11. [ ] Put it online and test it there
-    - Check on Render that each visitor has an own limit for signing in. It uses the header `cf-connecting-ip`
-    - Test real emails and Neon storage
-    - Keep the free Qdrant cluster awake
+11. [x] Put it online and test it there
 
 ## Later
 
+- Keep the free Qdrant cluster awake: it pauses after a week without questions
 - Uploaded videos and sound files
 - Links to websites

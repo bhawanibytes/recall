@@ -1,6 +1,6 @@
 # Status
 
-**Now:** step 11, putting it online.
+**Now:** version 1 is online at https://recall.bhawanibytes.space.
 
 **Works**
 
@@ -20,9 +20,10 @@
 
 **Known limits**
 
+- The free service sleeps after 15 minutes without visitors. The next visitor waits about a minute
 - The table shows the six newest files. All others are in the "Files" menu
 - A broken PDF is reported only after three tries, about 15 seconds
 - The 17 check questions use three short files. A PDF with 226 pages was read and saved in 9 seconds, but only two questions were asked about it
 - PDFs were tested with two generated files and two real manuals of 19 and 93 pages. Scans have no text and are refused
-- Emails are only printed in development. Sending them with Resend is not tested yet
+- Emails are only printed in development. Online, Resend sends them
 - Gemini is sometimes too busy. The app tries again three times, then reports an error. An answer usually takes 2 to 5 seconds, but up to 16 seconds when Gemini is busy
