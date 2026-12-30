@@ -68,6 +68,7 @@ export function Desk() {
     view === "conversation" &&
     !conversation.isAnswering &&
     lastSearch?.sentences.length === 0;
+  const isAddingFile = addFile.isPending || addYouTubeVideo.isPending;
   const error = addFile.error ?? addYouTubeVideo.error ?? deleteFile.error;
 
   function showTable() {
@@ -221,6 +222,11 @@ export function Desk() {
               : "absolute bottom-6 left-11 w-[calc(44%-44px)] max-md:inset-x-3 max-md:bottom-3 max-md:w-auto"
           }
         >
+          {isAddingFile && (
+            <p role="status" className="mb-2 rounded-xl bg-card px-4 py-2">
+              Adding your file
+            </p>
+          )}
           {error && (
             <p role="alert" className="mb-2 rounded-xl bg-card px-4 py-2">
               {error.message}
