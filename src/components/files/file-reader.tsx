@@ -39,7 +39,7 @@ function PdfReader({ file, box, proof }: ReaderProps) {
     <div className="absolute animate-appear" style={box}>
       <div
         ref={pageRef}
-        className="h-full overflow-y-auto rounded-sm bg-paper pb-14 text-paper-ink shadow-xl"
+        className="h-full overflow-x-hidden overflow-y-auto rounded-sm bg-paper pb-14 text-paper-ink shadow-xl"
       >
         <PdfPage
           url={url}

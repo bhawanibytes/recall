@@ -4,7 +4,8 @@ export type Place = Box & { rotate: number };
 
 export const MAX_FILES_ON_DESK = 6;
 
-const SMALL_SCREEN_WIDTH = 800;
+/** Fits "md" in the styles: 768 pixels without the margin around the desk. */
+const SMALL_SCREEN_WIDTH = 748;
 const PAPER_RATIO = 620 / 480;
 const VIDEO_RATIO = 9 / 16;
 
@@ -14,8 +15,8 @@ const TABLE_PLACES = [
   { x: 0.86, y: 0.42, width: 0.16, rotate: 6 },
   { x: 0.79, y: 0.86, width: 0.14, rotate: -4 },
   { x: 0.24, y: 0.92, width: 0.14, rotate: 5 },
-  { x: 0.39, y: 0.12, width: 0.11, rotate: 4 },
-  { x: 0.63, y: 0.12, width: 0.11, rotate: -3 },
+  { x: 0.39, y: 0.1, width: 0.11, rotate: 4 },
+  { x: 0.63, y: 0.1, width: 0.11, rotate: -3 },
 ];
 const SMALL_TABLE_PLACES = [
   { x: 0.2, y: 0.24, width: 0.32, rotate: -8 },
@@ -72,7 +73,11 @@ export function getTablePlace(
   const place = places[index];
   if (!place) return;
 
-  const width = place.width * desk.width * (isVideo ? 1.4 : 1);
+  // In a low window, the cards get smaller, so that they don't cover the title
+  const tableWidth = isSmallScreen(desk)
+    ? desk.width
+    : Math.min(desk.width, desk.height * 1.6);
+  const width = place.width * tableWidth * (isVideo ? 1.4 : 1);
   const height = getCardHeight(width, isVideo);
   return {
     left: place.x * desk.width - width / 2,
