@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Funnel_Display, Funnel_Sans, Source_Serif_4 } from "next/font/google";
 import { env } from "@/configs/env";
 import { ApiProvider } from "@/components/api-provider";
@@ -19,9 +19,24 @@ const sourceSerif = Source_Serif_4({
 
 export const metadata: Metadata = {
   metadataBase: new URL(env.BETTER_AUTH_URL),
-  title: "Recall: ask your files, see the proof",
+  title: {
+    default: "Recall: ask your files, see the proof",
+    template: "%s | Recall",
+  },
   description:
-    "Ask your documents and videos a question. Every sentence of the answer shows the page or the second it comes from.",
+    "Ask your PDFs, notes and YouTube videos a question. Every sentence of the answer shows the page or the second it comes from. Try it without an account.",
+  // The main address of each page. The app is also reachable at onrender.com
+  alternates: { canonical: "./" },
+  openGraph: { siteName: "Recall", type: "website" },
+  twitter: { card: "summary_large_image" },
+};
+
+/** Phones color the bar around the page like the table. */
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#eceef2" },
+    { media: "(prefers-color-scheme: dark)", color: "#17181d" },
+  ],
 };
 
 /** Runs before the first paint, so that the page never flashes. */
